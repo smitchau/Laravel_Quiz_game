@@ -17,25 +17,35 @@
 
     <section class="admin-section">
 
-        <div class="login-form">
-
+        <form method="post" action="/admin-login" class="login-form">
+            @csrf
             <div class="form-title">Login Form</div>
+
+             @error('user')
+                    <div class="text-danger">{{ $message }}</div>
+            @enderror
 
             <div class="form-field">
                 <label for="">Email</label>
-                <input type="email" placeholder="Enter your email">
+                <input type="email" name="email" placeholder="Enter your email">
+                @error('email')
+                    <div class="text-danger">{{ $message }}</div>
+                @enderror
             </div>
 
             <div class="form-field">
                 <label for="">Password</label>
-                <input type="email" placeholder="Enter your Password">
+                <input type="password" name="password" placeholder="Enter your Password">
+                @error('password')
+                    <div class="text-danger">{{ $message }}</div>
+                @enderror
             </div>
 
-            <button>Login</button>
+            <button type="submit">Login</button>
 
-            <a href="" class="link">Sign In</a>
+            {{-- <a href="" class="link">Sign In</a> --}}
 
-        </div>
+        </form>
 
     </section>
 
